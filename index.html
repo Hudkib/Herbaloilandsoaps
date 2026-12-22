@@ -47,10 +47,25 @@ label{display:block;margin-top:12px;font-weight:600}
 input{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.links a{padding:6px 0;text-decoration:none;font-weight:600}
+details{padding:12px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer}
+@media(max-width:600px){
+.wrap{padding:0 14px}
+nav .wrap{flex-direction:column;align-items:flex-start;gap:4px}
+header{padding:32px 0 16px}
+header .btn{display:block;width:100%;text-align:center;margin-bottom:10px}
+section{padding:26px 0;scroll-margin-top:100px}
+h2{font-size:1.5rem}
+.grid{grid-template-columns:1fr}
+ol{grid-template-columns:1fr}
+.actions button{width:100%}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span class="logo">Herbal Glow Soaps &amp; Oils</span><a href="#order">How to order</a></div></nav>
+<nav><div class="wrap"><span class="logo">Herbal Glow Soaps &amp; Oils</span><div class="links"><a href="#soaps">Soaps</a><a href="#oils">Oils</a><a href="#choose">Choose</a><a href="#faq">Questions</a><a href="#order">Order</a></div></div></nav>
 
 <main class="wrap">
   <header>
@@ -62,7 +77,17 @@ input{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border
   <section id="soaps"><h2>Handmade soaps</h2><div class="grid" data-cat="soap"></div></section>
   <section id="oils"><h2>Herbal oils</h2><div class="grid" data-cat="oil"></div></section>
 
-  <section id="ingredients">
+  <section id="choose">
+  <h2>Which soap should you choose?</h2>
+  <div class="grid">
+    <div class="card"><h3>Dry or sensitive skin</h3><p>Try Aloe Vera or Goat Milk.</p></div>
+    <div class="card"><h3>A deeper clean</h3><p>Try Activated Charcoal.</p></div>
+    <div class="card"><h3>Gentle exfoliation</h3><p>Try Mwarubaini, made with oats.</p></div>
+    <div class="card"><h3>Even-looking skin</h3><p>Try Turmeric.</p></div>
+  </div>
+</section>
+
+<section id="ingredients">
   <h2>What goes in</h2>
   <div class="grid">
     <div class="card"><h3>Mwarubaini (neem)</h3><p>A tree long used in Kenyan home care.</p></div>
@@ -90,6 +115,9 @@ input{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border
   <details><summary><strong>How do I pay?</strong></summary><p>By M-Pesa, after we confirm your total and delivery fee.</p></details>
   <details><summary><strong>Where do you deliver?</strong></summary><p>Anywhere in Kenya. The fee depends on your location.</p></details>
   <details><summary><strong>Can I drink or eat the herbal oil?</strong></summary><p>No. It is for external use only.</p></details>
+  <details><summary><strong>Can I order more than one product?</strong></summary><p>Yes. Add as many as you like and send them in one WhatsApp message.</p></details>
+  <details><summary><strong>Is delivery included in the price?</strong></summary><p>No. We confirm the delivery fee before you pay.</p></details>
+  <details><summary><strong>I have a skin condition or allergy. Can I use these?</strong></summary><p>Check the ingredients first and ask a pharmacist or doctor if you are unsure.</p></details>
 </section>
 
   <section id="order">
