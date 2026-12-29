@@ -39,6 +39,7 @@ h2{font-size:1.9rem;margin-bottom:22px}
 ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding-left:20px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 90px;color:var(--muted);font-size:.9rem}
 #open{position:fixed;right:18px;bottom:18px;z-index:6;background:var(--sun);color:#17281c;box-shadow:0 6px 20px #0004}
+#chat{position:fixed;left:18px;bottom:18px;z-index:6;background:#168443;color:#fff;box-shadow:0 6px 20px #0004;border-radius:10px;padding:11px 18px;text-decoration:none;font-weight:600}
 dialog{margin:auto;width:min(440px,92vw);border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -136,6 +137,7 @@ ol{grid-template-columns:1fr}
   <p>© 2026 Herbal Glow Soaps &amp; Oils. Herbal oil is for external use only. Not intended to diagnose, treat, or cure any disease.</p>
 </div></footer>
 
+<a id="chat" href="https://wa.me/254706927230?text=Hello%20Herbal%20Glow%20Soaps%20%26%20Oils" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">Chat on WhatsApp</a>
 <button id="open" type="button">Your order (0)</button>
 
 <dialog id="cart" aria-label="Your order">
@@ -153,16 +155,16 @@ ol{grid-template-columns:1fr}
 </dialog>
 
 <script>
-const WHATSAPP = "254700000000"; // Replace with your real number
+const WHATSAPP = "254706927230";
 
 // id, category, name, price, image file, colour, ingredients, description
 const P = [
-  ["aloe","soap","Aloe Vera Soap",350,"aloe-vera-soap","#8fbf7a","Palm oil, aloe vera, Epsom salt, muthiga, mwenu","Soothing and hydrating, for dry and sensitive skin."],
-  ["turmeric","soap","Turmeric Soap",350,"turmeric-soap","#e5a823","Turmeric, palm oil, patozo, mwinu","Traditional turmeric care for brighter, even-looking skin."],
-  ["neem","soap","Mwarubaini Soap",350,"mwarubaini-soap","#5d7f45","Palm oil, palozo, oats","Neem soap with gentle oatmeal exfoliation."],
-  ["goat","soap","Goat Milk Soap",400,"goat-milk-soap","#e9dcc0","Palm oil, goat milk, oats, muthiga","Gentle and moisturizing."],
-  ["charcoal","soap","Activated Charcoal Soap",400,"activated-charcoal-soap","#3b403d","Mwarubaini charcoal, muthiga, palm oil, palozo","Deep cleansing with neem conditioning."],
-  ["oil","oil","Rheumatic Herbal Oil",800,"rheumatic-herbal-oil","#a8662a","Traditional herbal blend (external use)","Soothing massage oil."]
+  ["aloe","soap","Aloe Vera Soap",150,"aloe-vera-soap","#8fbf7a","Palm oil, aloe vera, Epsom salt, muthiga, mwenu","Soothing and hydrating, for dry and sensitive skin."],
+  ["turmeric","soap","Turmeric Soap",150,"turmeric-soap","#e5a823","Turmeric, palm oil, patozo, mwinu","Traditional turmeric care for brighter, even-looking skin."],
+  ["neem","soap","Mwarubaini Soap",150,"mwarubaini-soap","#5d7f45","Palm oil, palozo, oats","Neem soap with gentle oatmeal exfoliation."],
+  ["goat","soap","Goat Milk Soap",150,"goat-milk-soap","#e9dcc0","Palm oil, goat milk, oats, muthiga","Gentle and moisturizing."],
+  ["charcoal","soap","Activated Charcoal Soap",150,"activated-charcoal-soap","#3b403d","Mwarubaini charcoal, muthiga, palm oil, palozo","Deep cleansing with neem conditioning."],
+  ["oil","oil","Rheumatic Herbal Oil",null,"rheumatic-herbal-oil","#a8662a","Traditional herbal blend (external use)","Soothing massage oil."]
 ].map(([id,cat,name,price,img,color,ing,text]) => ({id,cat,name,price,img,color,ing,text}));
 
 // Real product photographs for the handmade soaps.
@@ -204,14 +206,14 @@ document.querySelectorAll(".grid").forEach(grid => {
       <h3>${p.name}</h3>
       <p>${p.text}</p>
       <small>Ingredients: ${p.ing}</small>
-      <div class="buy"><span class="price">${kes(p.price)}</span><button type="button" data-id="${p.id}" data-d="1">Add to order</button></div>
+      <div class="buy"><span class="price">${p.price === null ? "Price on request" : kes(p.price)}</span><button type="button" data-id="${p.id}" data-d="1">Add to order</button></div>
     </article>`).join("");
 });
 
 function update(){
   const items = P.filter(p => qty[p.id]);
   const count = items.reduce((n,p) => n + qty[p.id], 0);
-  const total = items.reduce((n,p) => n + qty[p.id] * p.price, 0);
+  const total = items.reduce((n,p) => n + (p.price === null ? 0 : qty[p.id] * p.price), 0);
   $("#open").textContent = `Your order (${count})`;
   $("#lines").innerHTML = items.map(p => `
     <div class="row"><span>${p.name}</span><span>
@@ -219,7 +221,9 @@ function update(){
       ${qty[p.id]}
       <button type="button" class="ghost" data-id="${p.id}" data-d="1" aria-label="Add one ${p.name}">+</button>
     </span></div>`).join("") || "<p>Your order is empty. Add a soap or oil to start.</p>";
-  $("#total").textContent = count ? `Total ${kes(total)} plus delivery` : "";
+  const hasPricedItems = items.some(p => p.price !== null);
+  const hasUnpricedItems = items.some(p => p.price === null);
+  $("#total").textContent = count ? `${hasPricedItems ? `Total ${kes(total)} plus delivery` : ""}${hasUnpricedItems ? `${hasPricedItems ? "\n" : ""}Rheumatic Herbal Oil: price to be confirmed on WhatsApp` : ""}` : "";
   $("#send").disabled = !count;
   return {items,total};
 }
@@ -237,8 +241,10 @@ $("#form").onsubmit = e => {
   const {items,total} = update();
   if (!items.length) return;
   const f = e.target.elements;
-  const lines = items.map(p => `${qty[p.id]} x ${p.name}`).join("\n");
-  window.open(link(`Hello Herbal Glow Soaps & Oils, my order:\n${lines}\nTotal: ${kes(total)} plus delivery\nName: ${f.namedItem("name").value}\nLocation: ${f.place.value}`), "_blank");
+  const lines = items.map(p => `${qty[p.id]} x ${p.name}${p.price === null ? " (price to be confirmed)" : ""}`).join("\n");
+  const priced = items.some(p => p.price !== null);
+  const totalLine = priced ? `\nTotal: ${kes(total)} plus delivery` : "";
+  window.open(link(`Hello Herbal Glow Soaps & Oils, my order:\n${lines}${totalLine}\nPlease confirm the price of any unpriced items.\nName: ${f.namedItem("name").value}\nLocation: ${f.place.value}`), "_blank");
 };
 $("#wa").href = link("Hello Herbal Glow Soaps & Oils");
 update();
